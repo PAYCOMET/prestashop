@@ -182,6 +182,7 @@ function saveOrderInfoJQ(paytpv_suscripcion){
             'paytpv_periodicity': paytpv_periodicity,
             'paytpv_cycles': paytpv_cycles,
             'id_cart' : $("#id_cart").val(),
+            'token': prestashop.static_token,
             'ajax': true
         },
         dataType:"json"
@@ -199,6 +200,7 @@ function addCardJQ(){
         data: {
             'paytpv_agree': paytpv_agree,
             'id_cart' : $("#id_cart").val(),
+            'token': prestashop.static_token,
             'ajax': true
         },
         success: function(result)
@@ -230,6 +232,7 @@ function suscribeJQ(){
             'paytpv_periodicity': $("#paytpv_periodicity").val(),
             'paytpv_cycles': $("#paytpv_cycles").val(),
             'id_cart' : $("#id_cart").val(),
+            'token': prestashop.static_token,
             'ajax': true
         },
         success: function(result)

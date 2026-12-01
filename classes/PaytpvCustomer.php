@@ -46,6 +46,7 @@ class PaytpvCustomer extends ObjectModel
 
         foreach ($assoc as $key => $row) {
             $res[$key]['IDUSER'] = $row['paytpv_iduser'];
+            $res[$key]['CARD_ID'] = hash_hmac('sha256', (int) $customer_id . '|' . $row['paytpv_iduser'], _COOKIE_KEY_);
             $res[$key]['TOKEN_USER'] = $row['paytpv_tokenuser'];
             $res[$key]['CC'] = $row['paytpv_cc'];
             $res[$key]['BRAND'] = $row['paytpv_brand'];
@@ -90,9 +91,10 @@ class PaytpvCustomer extends ObjectModel
         return $res;
     }
 
-    public static function getCustomerIduser($paytpv_iduser)
+    public static function getCustomerIduser($customer_id, $paytpv_iduser)
     {
-        $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'paytpv_customer WHERE paytpv_iduser="' . pSQL($paytpv_iduser) . '"';
+        $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'paytpv_customer WHERE id_customer = ' . (int) $customer_id
+            . ' and `paytpv_iduser`="' . pSQL($paytpv_iduser) . '"';
         $result = Db::getInstance()->getRow($sql);
 
         return $result;
