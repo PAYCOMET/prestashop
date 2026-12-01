@@ -75,7 +75,7 @@ class PaytpvPaymentModuleFrontController extends ModuleFrontController
         foreach ($saved_card as $key => $val) {
             $values_aux = array_merge(
                 $values,
-                ['TOKEN_USER' => $val['TOKEN_USER']]
+                ['CARD_ID' => $val['CARD_ID']]
             );
             $saved_card[$key]['url'] = $this->context->link->getModuleLink(
                 $paytpv->name,

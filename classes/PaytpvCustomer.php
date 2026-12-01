@@ -75,22 +75,6 @@ class PaytpvCustomer extends ObjectModel
         return $res;
     }
 
-    public static function getCardTokenCustomer($token, $customer_id)
-    {
-        $res = [];
-
-        $sql = 'SELECT paytpv_iduser,paytpv_tokenuser,paytpv_cc FROM ' . _DB_PREFIX_ . 'paytpv_customer WHERE
-        paytpv_tokenuser="' . pSQL($token) . '" and id_customer = ' . (int) $customer_id;
-
-        if ($row = Db::getInstance()->getRow($sql)) {
-            $res['IDUSER'] = $row['paytpv_iduser'];
-            $res['TOKEN_USER'] = $row['paytpv_tokenuser'];
-            $res['CC'] = $row['paytpv_cc'];
-        }
-
-        return $res;
-    }
-
     public static function getCustomerIduser($customer_id, $paytpv_iduser)
     {
         $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'paytpv_customer WHERE id_customer = ' . (int) $customer_id

@@ -115,10 +115,13 @@ class PaytpvCaptureModuleFrontController extends ModuleFrontController
             $jetPayment = 1;
         // TOKENIZED CARD
         } else {
-            $data = PaytpvCustomer::getCardTokenCustomer(
-                Tools::getValue('TOKEN_USER'),
-                $this->context->cart->id_customer
-            );
+            $data = [];
+            foreach (PaytpvCustomer::getCardsCustomer((int) $this->context->cart->id_customer) as $card) {
+                if (hash_equals($card['CARD_ID'], (string) Tools::getValue('CARD_ID'))) {
+                    $data = $card;
+                    break;
+                }
+            }
 
             if (!isset($data['IDUSER'])) {
                 $this->context->smarty->assign(

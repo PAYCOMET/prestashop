@@ -2635,7 +2635,7 @@ class Paytpv extends PaymentModule
                 }
             }
             if (date('Ym') < (string) str_replace('/', '', (string) $saved_card[$key]['EXPIRY_DATE'])) {
-                $values_aux = array_merge($values, ['TOKEN_USER' => $val['TOKEN_USER']]);
+                $values_aux = array_merge($values, ['CARD_ID' => $val['CARD_ID']]);
                 $saved_card[$key]['url'] = $this->context->link->getModuleLink(
                     $this->name,
                     'capture',
