@@ -131,7 +131,7 @@ class Paytpv extends PaymentModule
         $this->is_eu_compatible = 1;
         $this->ps_versions_compliancy = [
             'min' => '8.0.0',
-            'max' => '9.2.0',
+            'max' => '9.2.99',
         ];
         $this->controllers = ['payment', 'validation'];
 
@@ -2635,7 +2635,7 @@ class Paytpv extends PaymentModule
                 }
             }
             if (date('Ym') < (string) str_replace('/', '', (string) $saved_card[$key]['EXPIRY_DATE'])) {
-                $values_aux = array_merge($values, ['TOKEN_USER' => $val['TOKEN_USER']]);
+                $values_aux = array_merge($values, ['CARD_ID' => $val['CARD_ID']]);
                 $saved_card[$key]['url'] = $this->context->link->getModuleLink(
                     $this->name,
                     'capture',
@@ -3584,7 +3584,7 @@ class Paytpv extends PaymentModule
 
         include_once _PS_MODULE_DIR_ . '/paytpv/classes/PaycometApiRest.php';
 
-        $result = PaytpvCustomer::getCustomerIduser($paytpv_iduser);
+        $result = PaytpvCustomer::getCustomerIduser((int) $this->context->customer->id, $paytpv_iduser);
 
         if (empty($result) === true) {
             return false;

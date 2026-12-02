@@ -30,6 +30,13 @@ class PaytpvActionsModuleFrontController extends ModuleFrontController
 {
     public function postProcess()
     {
+        if (
+            $_SERVER['REQUEST_METHOD'] !== 'POST'
+            || !hash_equals(Tools::getToken(false), (string) Tools::getValue('token'))
+        ) {
+            exit(0);
+        }
+
         if (Tools::getValue('process') == 'removeCard') {
             $this->processRemoveCard();
         }
@@ -64,7 +71,8 @@ class PaytpvActionsModuleFrontController extends ModuleFrontController
         /** @var Paytpv $paytpv */
         $paytpv = $this->module;
 
-        if ($paytpv->removeCard(Tools::getValue('paytpv_iduser'))) {
+        $paytpv_iduser = $this->getCustomerCardIduser();
+        if ($paytpv_iduser !== false && $paytpv->removeCard($paytpv_iduser)) {
             echo '0';
             exit(0);
         }
@@ -77,9 +85,10 @@ class PaytpvActionsModuleFrontController extends ModuleFrontController
      */
     public function saveDescriptionCard()
     {
-        if (PaytpvCustomer::saveCustomerCarDesc(
+        $paytpv_iduser = $this->getCustomerCardIduser();
+        if ($paytpv_iduser !== false && PaytpvCustomer::saveCustomerCarDesc(
             (int) $this->context->customer->id,
-            Tools::getValue('paytpv_iduser'),
+            $paytpv_iduser,
             Tools::getValue('card_desc')
         )) {
             echo '0';
@@ -87,6 +96,19 @@ class PaytpvActionsModuleFrontController extends ModuleFrontController
         }
         echo '1';
         exit(0);
+    }
+
+    private function getCustomerCardIduser()
+    {
+        $id_customer = (int) $this->context->customer->id;
+
+        foreach (PaytpvCustomer::getCardsCustomer($id_customer) as $card) {
+            if (hash_equals($card['CARD_ID'], (string) Tools::getValue('paytpv_iduser'))) {
+                return $card['IDUSER'];
+            }
+        }
+
+        return false;
     }
 
     /**
