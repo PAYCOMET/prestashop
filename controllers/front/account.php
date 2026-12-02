@@ -170,9 +170,9 @@ class PaytpvAccountModuleFrontController extends ModuleFrontController
             }
             $paytpv_path = Tools::getShopDomainSsl(true, true) . __PS_BASE_URI__ . 'modules/' . $paytpv->name . '/';
 
-            $this->context->controller->addCSS($paytpv_path . 'views/css/account.css', 'all');
-            $this->context->controller->addCSS($paytpv_path . 'views/css/fullscreen.css', 'all');
-            $this->context->controller->addJS($paytpv_path . 'views/js/paytpv_account.js');
+            $this->context->controller->registerStylesheet('paytpv-account', $paytpv_path . 'views/css/account.css', $paytpv->getAssetParams());
+            $this->context->controller->registerStylesheet('paytpv-fullscreen', $paytpv_path . 'views/css/fullscreen.css', $paytpv->getAssetParams());
+            $this->context->controller->registerJavascript('paytpv-account-js', $paytpv_path . 'views/js/paytpv_account.js', $paytpv->getAssetParams());
 
             $saved_cards['valid'] = [];
             $saved_cards['invalid'] = [];
