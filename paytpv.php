@@ -125,7 +125,7 @@ class Paytpv extends PaymentModule
         $this->name = 'paytpv';
         $this->tab = 'payments_gateways';
         $this->author = 'Paycomet';
-        $this->version = '8.7.44';
+        $this->version = '8.7.45';
         $this->module_key = 'deef285812f52026197223a4c07221c4';
 
         $this->is_eu_compatible = 1;
@@ -1619,8 +1619,8 @@ class Paytpv extends PaymentModule
         $this->context->smarty->assign('description', Tools::safeOutput($this->description));
         $this->context->smarty->assign('errorMessage', $errorMessage);
 
-        $this->context->controller->addJS($this->_path . 'views/js/admin.js', true);
-        $this->context->controller->addCSS($this->_path . 'views/css/admin.css', 'all');
+        $this->context->controller->addJS($this->_path . 'views/js/admin.js?v=' . $this->getAssetVersion(), true);
+        $this->context->controller->addCSS($this->_path . 'views/css/admin.css?v=' . $this->getAssetVersion(), 'all');
 
         $this->context->smarty->assign('configform', str_replace('</form>', '', $this->displayForm()));
         $output = $this->context->smarty->fetch($this->local_path . 'views/templates/admin/admin.tpl');
@@ -2509,21 +2509,39 @@ class Paytpv extends PaymentModule
         return $terminales;
     }
 
+    public function getAssetVersion()
+    {
+        return Tools::substr(md5($this->version . _COOKIE_KEY_), 0, 8);
+    }
+
+    public function getAssetUrl($path)
+    {
+        return $this->context->link->getBaseLink(null, Tools::usingSecureMode()) . 'modules/' . $this->name . '/' . $path;
+    }
+
+    public function getAssetParams()
+    {
+        return ['server' => 'remote', 'version' => $this->getAssetVersion()];
+    }
+
     public function hookDisplayHeader()
     {
         // call your media file like this
         $this->context->controller->addJqueryPlugin('fancybox');
         $this->context->controller->registerStylesheet(
             'paytpv-payment',
-            'modules/paytpv/views/css/payment.css'
+            $this->getAssetUrl('views/css/payment.css'),
+            $this->getAssetParams()
         );
         $this->context->controller->registerStylesheet(
             'paytpv-fullscreen',
-            'modules/paytpv/views/css/fullscreen.css'
+            $this->getAssetUrl('views/css/fullscreen.css'),
+            $this->getAssetParams()
         );
         $this->context->controller->registerJavascript(
             'paytpv-js',
-            'modules/paytpv/views/js/paytpv.js'
+            $this->getAssetUrl('views/js/paytpv.js'),
+            $this->getAssetParams()
         );
 
         $paytpv_integration = (int) Configuration::get('PAYTPV_INTEGRATION');
@@ -2532,16 +2550,19 @@ class Paytpv extends PaymentModule
         if ($paytpv_integration == 1) {
             $this->context->controller->registerJavascript(
                 'paytpv-jet',
-                'modules/paytpv/views/js/paytpv_jet.js'
+                $this->getAssetUrl('views/js/paytpv_jet.js'),
+                $this->getAssetParams()
             );
         }
         $this->context->controller->registerJavascript(
             'paytpv-fancybox',
-            'modules/paytpv/views/js/jquery.fancybox.pack.js'
+            $this->getAssetUrl('views/js/jquery.fancybox.pack.js'),
+            $this->getAssetParams()
         );
         $this->context->controller->registerJavascript(
             'apple_pay',
-            'modules/paytpv/views/js/apple_pay.js'
+            $this->getAssetUrl('views/js/apple_pay.js'),
+            $this->getAssetParams()
         );
     }
 
