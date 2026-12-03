@@ -588,7 +588,7 @@ class PaytpvUrlModuleFrontController extends ModuleFrontController
                 } else {
                     $paytpv_iduser = 0;
                     $paytpv_tokenuser = 0;
-                    $result = PaytpvCustomer::getCustomerIduser($datos_order['paytpv_iduser']);
+                    $result = PaytpvCustomer::getCustomerIduser((int) $this->context->customer->id, $datos_order['paytpv_iduser']);
                     if ($result) {
                         $paytpv_iduser = $result['paytpv_iduser'];
                         $paytpv_tokenuser = $result['paytpv_tokenuser'];

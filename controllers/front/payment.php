@@ -75,7 +75,7 @@ class PaytpvPaymentModuleFrontController extends ModuleFrontController
         foreach ($saved_card as $key => $val) {
             $values_aux = array_merge(
                 $values,
-                ['TOKEN_USER' => $val['TOKEN_USER']]
+                ['CARD_ID' => $val['CARD_ID']]
             );
             $saved_card[$key]['url'] = $this->context->link->getModuleLink(
                 $paytpv->name,
@@ -159,9 +159,9 @@ class PaytpvPaymentModuleFrontController extends ModuleFrontController
 
         // call your media file like this
         $this->context->controller->addJqueryPlugin('fancybox');
-        $this->context->controller->registerStylesheet('paytpv-payment', 'modules/paytpv/views/css/payment.css');
-        $this->context->controller->registerStylesheet('paytpv-fullscreen', 'modules/paytpv/views/css/fullscreen.css');
-        $this->context->controller->registerJavascript('paytpv-js', 'modules/paytpv/views/js/paytpv.js');
+        $this->context->controller->registerStylesheet('paytpv-payment', $paytpv->getAssetUrl('views/css/payment.css'), $paytpv->getAssetParams());
+        $this->context->controller->registerStylesheet('paytpv-fullscreen', $paytpv->getAssetUrl('views/css/fullscreen.css'), $paytpv->getAssetParams());
+        $this->context->controller->registerJavascript('paytpv-js', $paytpv->getAssetUrl('views/js/paytpv.js'), $paytpv->getAssetParams());
 
         $this->context->smarty->assign('total_amount', $importe_tienda);
 

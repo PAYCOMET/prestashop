@@ -114,6 +114,7 @@ function removeCard()
         type: "POST",
         data: {
             'paytpv_iduser': paytpv_iduser,
+            'token': prestashop.static_token,
             'ajax': true
         },
         success: function(result)
@@ -137,6 +138,7 @@ function saveDescriptionCard()
         data: {
             'paytpv_iduser': paytpv_iduser,
             'card_desc': car_desc,
+            'token': prestashop.static_token,
             'ajax': true
         },
         success: function(result)
@@ -160,6 +162,7 @@ function cancelSuscription()
         type: "POST",
         data: {
             'id_suscription': id_suscription,
+            'token': prestashop.static_token,
             'ajax': true
         },
         success: function(result)
